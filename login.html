@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Giriş Yap</title>
+</head>
+<body>
+
+<h2>Giriş Yap</h2>
+
+<input id="username" placeholder="Kullanıcı adı">
+<br><br>
+<input id="password" type="password" placeholder="Şifre">
+<br><br>
+
+<button onclick="login()">Giriş</button>
+
+<script>
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  if(u === "admin" && p === "1234"){
+    localStorage.setItem("role","admin");
+    window.location = "admin.html";
+  }
+  else if(u === "user" && p === "1234"){
+    localStorage.setItem("role","user");
+    window.location = "user.html";
+  }
+  else{
+    alert("Hatalı giriş");
+  }
+}
+</script>
+<script>
+function login(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "1234"){
+    window.location.href = "admin.html";
+  }
+  else if(user === "user" && pass === "1234"){
+    window.location.href = "user.html";
+  }
+  else{
+    alert("Hatalı giriş");
+  }
+}
+</script>
+
+
+</body>
+</html>
+<a href="index.html" class="active">Anasayfa</a>
+<a href="menu.html">Menü</a>
+<a href="about.html">Hakkımızda</a>

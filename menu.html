@@ -1,0 +1,227 @@
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [
+    {name:"Latte", price:"45"},
+    {name:"Americano", price:"40"},
+    {name:"Cheesecake", price:"60"}
+];
+
+function renderProducts(){
+    let box = document.getElementById("menuBox");
+    if(!box) return;
+
+    box.innerHTML = "";
+
+    products.forEach(p=>{
+        box.innerHTML += `
+        <div class="menu-card">
+            <h4>${p.name}</h4>
+            <span>${p.price} TL</span>
+            <button onclick="addToCart('${p.name}')">+</button>
+        </div>`;
+    });
+}
+
+function saveProducts(){
+    localStorage.setItem("products", JSON.stringify(products));
+}
+
+function addToCart(item){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(item);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(item + " sepete eklendi");
+}
+
+window.onload = renderProducts;
+
+</script>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Coffy Cafe | Menü</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ARKA PLAN -->
+<div class="space-coffee">
+<span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- HEADER -->
+<header>
+<h1>Coffy Cafe</h1>
+<nav>
+<a href="index.html">Anasayfa</a>
+<a href="menu.html">Menü</a>
+<a href="about.html">Hakkımızda</a>
+<a href="contact.html">İletişim</a>
+<a href="join.html">Katılın</a>
+</nav>
+</header>
+
+<!-- MENU -->
+<section class="section menu-system">
+<h2 class="section-title">Menümüz</h2>
+
+<input type="radio" name="menu" id="hot" checked>
+<input type="radio" name="menu" id="cold">
+<input type="radio" name="menu" id="dessert">
+
+<div class="menu-tabs premium-tabs">
+<label for="hot">☕ Sıcak İçecekler</label>
+<label for="cold">🧊 Soğuk İçecekler</label>
+<label for="dessert">🍰 Tatlılar</label>
+</div>
+
+<div class="menu-contents">
+
+<!-- SICAK -->
+<div class="menu-group hot">
+<div class="menu-grid">
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a">
+<button class="add-btn">+</button>
+<h4>Espresso</h4>
+<span>Yoğun kahve</span>
+<b>70₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<button class="add-btn">+</button>
+<h4>Latte</h4>
+<span>Süt & espresso</span>
+<b>85₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://coffy.com.tr/wp-content/uploads/2021/04/Cappuccino.jpg.webp">
+<button class="add-btn">+</button>
+<h4>Cappuccino</h4>
+<span>Köpüklü</span>
+<b>90₺</b>
+</div>
+
+</div>
+</div>
+
+<!-- SOĞUK -->
+<div class="menu-group cold">
+<div class="menu-grid">
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1517705008128-361805f42e86">
+<button class="add-btn">+</button>
+<h4>Buzlu Latte</h4>
+<span>Serinletici</span>
+<b>95₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0978XGm-S6kLBkTLPcpC3wHZRrrCkmQWmFw&s">
+<button class="add-btn">+</button>
+<h4>Frappe</h4>
+<span>Buz & kahve</span>
+<b>110₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+<button class="add-btn">+</button>
+<h4>Cold Brew</h4>
+<span>Uzun demleme</span>
+<b>105₺</b>
+</div>
+
+</div>
+</div>
+
+<!-- TATLI -->
+<div class="menu-group dessert">
+<div class="menu-grid">
+
+<div class="menu-card">
+<img src="https://image.hurimg.com/i/hurriyet/90/0x0/68b18e09cf5f777f6e85100d.jpg">
+<button class="add-btn">+</button>
+<h4>Tiramisu</h4>
+<span>Kahveli</span>
+<b>120₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187">
+<button class="add-btn">+</button>
+<h4>Cheesecake</h4>
+<span>Frambuazlı</span>
+<b>130₺</b>
+</div>
+
+<div class="menu-card">
+<img src="https://image.hurimg.com/i/hurriyet/90/0x0/5c370abe0f25440ee07ea224.jpg">
+<button class="add-btn">+</button>
+<h4>Sufle</h4>
+<span>Akışkan</span>
+<b>115₺</b>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SEPET -->
+<div class="cart-box">
+<h3>🛒 Sepetiniz</h3>
+<ul id="cart-list"></ul>
+<p><b>Toplam:</b> <span id="total">0</span>₺</p>
+<button class="checkout-btn" disabled>Siparişi Tamamla</button>
+</div>
+
+<footer>
+<p class="footer-copy">© 2025 Coffy Cafe</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+let total = 0;
+const cartList = document.getElementById("cart-list");
+const totalText = document.getElementById("total");
+
+document.querySelectorAll(".menu-card").forEach(card => {
+  const btn = card.querySelector(".add-btn");
+  const name = card.querySelector("h4").innerText;
+  const price = parseInt(card.querySelector("b").innerText);
+
+  btn.addEventListener("click", () => {
+    total += price;
+    totalText.innerText = total;
+
+    const li = document.createElement("li");
+    li.innerText = name + " - " + price + "₺";
+    cartList.appendChild(li);
+  });
+});
+</script>
+
+</body>
+</html>
+<a href="index.html" class="active">Anasayfa</a>
+<a href="menu.html">Menü</a>
+<a href="about.html">Hakkımızda</a>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(item){
+cart.push(item);
+localStorage.setItem("cart", JSON.stringify(cart));
+alert(item + " sepete eklendi!");
+}
+
+function showCart(){
+alert("Sepet:\n" + cart.join("\n"));
+}
+</script>
